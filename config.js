@@ -80,7 +80,7 @@ window.THRIVE = {
      `build.js` avisa fuerte mientras esté vencida, justamente para que
      nadie publique otra vez una invitación muerta. */
   inscripciones: {
-    cierreISO: '2026-09-08T23:59:00-06:00',   // Honduras es UTC−6, sin horario de verano
+    cierreISO: '2027-01-06T23:59:00-06:00',   // Honduras es UTC−6, sin horario de verano
     avisoDias: 5
   },
 

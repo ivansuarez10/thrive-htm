@@ -2300,4 +2300,29 @@ textarea.field{min-height:130px;}
   .cheque.arma .visto{opacity:1 !important; stroke-dashoffset:0 !important;}
   .cierre-nucleo.sale, .cierre-nucleo.falla{opacity:0 !important;}
 }
-}
+
+/* Ciclo enero 2027: mapa del estudio, enlace a reseñas y coach */
+.studio-mapa{display:block; width:100%; height:clamp(220px,40vw,320px); border:0; border-radius:12px; margin:18px 0 14px;}
+.mas-reviews{margin-top:22px;}
+.mas-reviews a{display:inline-flex; align-items:center; min-height:44px; color:var(--teal-deep);}
+.coach .body{margin:18px auto 0; max-width:58ch;}
+
+/* Acción arriba y barra fija en celular (dic 2026) */
+.d-datos{margin:18px auto 0; max-width:34ch; font-size:.98rem; color:var(--ink-2);} .d-datos b{color:var(--ink);}
+.d-cta{margin-top:20px;}
+.d-barra{position:fixed; left:0; right:0; bottom:0; z-index:50; display:flex; justify-content:center; padding:10px 16px calc(10px + env(safe-area-inset-bottom)); background:var(--white); border-top:1px solid var(--line); transform:translateY(100%); visibility:hidden; transition:transform .25s ease, visibility .25s;}
+.d-barra .cta{width:100%; max-width:420px; justify-content:center; margin:0;}
+.d-barra.ver{transform:none; visibility:visible;}
+@media (min-width:900px){.d-barra{display:none;}}
+.coach-foto{display:block; width:min(260px,68%); height:auto; border-radius:50%; margin:26px auto 8px; background:#fff; border:1px solid var(--line);}
+
+/* Opiniones: a todo el ancho, se deslizan con el dedo; sombra en vez de marco */
+.resenas{--orilla:max(28px, calc(50% - 300px)); display:flex; gap:20px; overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x mandatory; list-style:none; margin:8px 0 0; padding:24px var(--orilla) 52px; scroll-padding-inline:var(--orilla); scrollbar-width:none; cursor:grab;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent); mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);}
+.resenas::-webkit-scrollbar{display:none;}
+.resenas.arrastrando{scroll-snap-type:none; cursor:grabbing; user-select:none;}
+.resena{flex:0 0 82%; max-width:380px; scroll-snap-align:start; display:flex; flex-direction:column; justify-content:space-between; gap:22px; background:#FDFCFA; border-radius:24px; padding:30px 28px; text-align:left;
+  box-shadow:0 1px 2px rgba(74,58,40,.05), 0 8px 18px -8px rgba(74,58,40,.10), 0 24px 40px -20px rgba(74,58,40,.20);}
+.resena blockquote{margin:0; font-size:1.14rem; line-height:1.6;}
+.resena-quien{margin:0; font-family:'Bodoni Moda',Georgia,serif; font-style:italic; font-size:1.3rem; color:var(--teal-deep);}
+.mas-reviews{text-align:center;}

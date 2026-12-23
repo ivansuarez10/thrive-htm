@@ -128,10 +128,7 @@ for (const r of CFG.referidas) {
   /* «Quiero probar THRIVE 2X» → «Me interesa THRIVE 2X», y al formulario
      corto en vez de al ancla. El grupo viaja en ?plan= y el formulario lo
      deja contestado: ya lo eligió una vez. */
-  planes = planes.replace(
-    /<a class="plan-cta" href="[^"]*" data-plan-cta="(2X|3X)">[^<]*<\/a>/g,
-    (_, plan) => `<a class="plan-cta" href="/thrive/form/?v=directa&amp;plan=${plan}">Me interesa THRIVE ${plan}</a>`
-  );
+  planes = planes.replace(/>Quiero probar THRIVE (2X|3X)</g, '>Me interesa THRIVE $1<');
 
   const html = fs.readFileSync(priv, 'utf8')
     /* La portada es la misma de la pública, sello animado incluido: Ivan
@@ -139,6 +136,8 @@ for (const r of CFG.referidas) {
        sello de diecisiete caminos exista una sola vez en el proyecto. */
     .replace('{{PORTADA}}', sacar('PORTADA'))
     .replace('{{QUE_RECIBIS}}', sacar('QUÉ RECIBÍS'))
+    .replace('{{TESTIMONIOS}}', sacar('TESTIMONIOS'))
+    .replace('{{COACH}}', sacar('COACH'))
     .replace('{{PLANES}}', planes);
 
   const destino = path.join(raiz, 'thrive', 'invitacion', 'index.html');
@@ -173,6 +172,8 @@ function huella(rel) {
 const SELLOS = {
   '/assets/css/thrive.css': huella('assets/css/thrive.css'),
   '/assets/js/thrive.js':   huella('assets/js/thrive.js'),
+  '/assets/css/fresco.css': huella('assets/css/fresco.css'),
+  '/assets/js/fresco.js':   huella('assets/js/fresco.js'),
   '/config.js':             huella('config.js')
 };
 

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" class="fresco">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300..700&family=Bodoni+Moda:ital,opsz,wght@1,6..96,400..600&family=Fraunces:opsz,wght,SOFT,WONK@144,400,30,1&family=Hanken+Grotesk:wght@300..800&family=DM+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/assets/css/thrive.css?v=c237c49b">
+<link rel="stylesheet" href="/assets/css/thrive.css?v=9c9b5a23">
 <script>
   /* Sin flash (4 oct 2026): la entrada del sello de la portada corre UNA vez por sesión.
      Al recargar, al volver con «atrás» (también desde la caché del
@@ -43,6 +43,7 @@
     addEventListener('pageshow', function(e){ if(e.persisted) h.classList.add('ya-visto'); });
   })();
 </script>
+<link rel="stylesheet" href="/assets/css/fresco.css?v=2ed6c67d">
 </head>
 
 <body>
@@ -1421,6 +1422,8 @@ c12 -18 25 -25 47 -25 24 0 41 -11 78 -50 34 -37 54 -50 74 -50 22 0 45 -17
     </div>
 
     <p class="abre-frase up">Entrenamos fuerza para construir capacidad, confianza y libertad en tu cuerpo.</p>
+    <p class="d-datos up">Arranca la semana del <b>11 de enero</b><br>Inscripciones hasta el <b>6 de enero</b><br>Máximo 4 por grupo</p>
+    <div class="up d-cta"><a class="cta" href="https://wa.me/50488912039?text=Hola%20Denisse%21%20Estoy%20interesada%20en%20probar%20THRIVE." target="_blank" rel="noopener">Quiero probar THRIVE</a></div>
   </div>
 </div>
 
@@ -1518,37 +1521,13 @@ c12 -18 25 -25 47 -25 24 0 41 -11 78 -50 34 -37 54 -50 74 -50 22 0 45 -17
      del sello ya dice «healing through movement» y que repetirlo encima es
      decirlo dos veces, y que taparía la marca para hacerlo. Ivan lo centró
      igual. Queda anotado por si alguna vez se rediscute — no es un descuido. -->
-<div class="band">
-  <img class="plx" data-plx src="/assets/img/banda.jpg" width="2080" height="881"
-       alt="El estudio de Healing Through Movement, con el sello de la marca iluminado sobre la chimenea">
-    <!-- Foto real del estudio, 31 ago 2026. Reemplaza el recorte de VIDEO de
-         720 px que había —servido a 1040 y estirado a 1440, o sea escalado
-         hacia arriba—. El original está en 03-fotos/banda-master-4160x1762.jpg.
-         Se sirve a 2080 para que en una pantalla retina de 1440 siga sobrando.
-         El encuadre es el mismo de antes a propósito (pedido de Ivan): el
-         sello al 35 % del alto, la repisa asomando abajo.
-         Al reloj LED rojo del rincón se le pasó `delogo` y se recortaron las
-         últimas filas: en escritorio la banda lo cortaba, pero en teléfono
-         entraba, y un LED rojo en un cuadro de azules jala el ojo.
-
-         31 ago, segunda pasada (Ivan: «se ve torcida»). Se midió el eje del
-         pilar de la chimenea buscando sus dos bordes por luminancia: estaba a
-         -1.06° y el pilar converge hacia abajo, o sea que era perspectiva y no
-         sólo giro. Girada -1.05° el eje queda en 0.00°.
-         Y el borde izquierdo traía 133 px de la pared BLANCA de al lado: el
-         recorte arranca después de ella y se centra en el eje del pilar, así
-         que la chimenea queda exactamente al medio (desvío medido: 0 px). -->
-  <!-- Sin lema, por pedido de Denisse (29 ago 2026): quiere la foto del
-       estudio limpia y pasar directo a «Tu experiencia THRIVE incluye».
-
-       ⚠️ Esto DESHACE una decisión de Ivan del 27, cuando él la centró
-       sobre la imagen —yo la había bajado al pie y él la subió igual—.
-       Está aprobado por él el 29. Si vuelve a discutirse, ese es el
-       historial.
-
-       Y con el lema se fue el velo: existía para que el blanco se leyera
-       encima. Sin texto, oscurecer la foto del estudio a propósito no
-       tiene ningún sentido. -->
+<div class="sala">
+  <div class="sala-cine">
+    <video autoplay loop muted playsinline preload="metadata" poster="/assets/img/estudio-poster.jpg" aria-label="Recorrido por la sala hasta el sello de Healing Through Movement">
+      <source src="/assets/video/estudio.mp4" type="video/mp4">
+    </video>
+  </div>
+  <p class="sala-palabras" aria-label="Movilidad, potencia, fuerza y balance"><span>Movilidad</span><span>Potencia</span><span>Fuerza</span><span>Balance</span></p>
 </div>
 
 <!-- ══════════ QUÉ RECIBÍS ══════════ -->
@@ -1571,6 +1550,53 @@ c12 -18 25 -25 47 -25 24 0 41 -11 78 -50 34 -37 54 -50 74 -50 22 0 45 -17
   </div>
 </section>
 
+<!-- ══════════ TESTIMONIOS ══════════ -->
+<section data-ground="sand" class="sec-resenas">
+  <div class="wrap">
+    <h2 class="h2 up">Qué dicen las mujeres en mis clases grupales</h2>
+  </div>
+  <ul class="resenas up" tabindex="0" aria-label="Opiniones de alumnas, deslizá de lado">
+    <li class="resena">
+      <div class="estrellas" role="img" aria-label="5 de 5 estrellas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.4.8-4.7 4.5 1.2 6.4L12 17.1l-5.7 3.1 1.2-6.4-4.7-4.5 6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.4.8-4.7 4.5 1.2 6.4L12 17.1l-5.7 3.1 1.2-6.4-4.7-4.5 6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.4.8-4.7 4.5 1.2 6.4L12 17.1l-5.7 3.1 1.2-6.4-4.7-4.5 6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.4.8-4.7 4.5 1.2 6.4L12 17.1l-5.7 3.1 1.2-6.4-4.7-4.5 6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.4.8-4.7 4.5 1.2 6.4L12 17.1l-5.7 3.1 1.2-6.4-4.7-4.5 6.4-.8z"/></svg></div>
+      <blockquote>«Llegué a HTM sin experiencia de levantar pesas y barra… me sentí siempre escuchada, asesorada, y siempre hubo una alternativa adecuada a mi condición física.»</blockquote>
+      <p class="resena-quien">Dom</p>
+    </li>
+    <li class="resena">
+      <div class="estrellas" role="img" aria-label="5 de 5 estrellas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.4.8-4.7 4.5 1.2 6.4L12 17.1l-5.7 3.1 1.2-6.4-4.7-4.5 6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.4.8-4.7 4.5 1.2 6.4L12 17.1l-5.7 3.1 1.2-6.4-4.7-4.5 6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.4.8-4.7 4.5 1.2 6.4L12 17.1l-5.7 3.1 1.2-6.4-4.7-4.5 6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.4.8-4.7 4.5 1.2 6.4L12 17.1l-5.7 3.1 1.2-6.4-4.7-4.5 6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.4.8-4.7 4.5 1.2 6.4L12 17.1l-5.7 3.1 1.2-6.4-4.7-4.5 6.4-.8z"/></svg></div>
+      <blockquote>«Aprendí a entender cómo se mueve mi cuerpo, a hacer pesas con control y conciencia… lo más valioso fue que aprendí a disfrutar entrenar.»</blockquote>
+      <p class="resena-quien">Gaby</p>
+    </li>
+    <li class="resena">
+      <div class="estrellas" role="img" aria-label="5 de 5 estrellas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.4.8-4.7 4.5 1.2 6.4L12 17.1l-5.7 3.1 1.2-6.4-4.7-4.5 6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.4.8-4.7 4.5 1.2 6.4L12 17.1l-5.7 3.1 1.2-6.4-4.7-4.5 6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.4.8-4.7 4.5 1.2 6.4L12 17.1l-5.7 3.1 1.2-6.4-4.7-4.5 6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.4.8-4.7 4.5 1.2 6.4L12 17.1l-5.7 3.1 1.2-6.4-4.7-4.5 6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.4.8-4.7 4.5 1.2 6.4L12 17.1l-5.7 3.1 1.2-6.4-4.7-4.5 6.4-.8z"/></svg></div>
+      <blockquote>«Me he sentido acompañada, motivada, con mucho más confianza, más fuerte y muy feliz de haber elegido trabajar en mí.»</blockquote>
+      <p class="resena-quien">Ceci</p>
+    </li>
+    <li class="resena">
+      <div class="estrellas" role="img" aria-label="5 de 5 estrellas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.4.8-4.7 4.5 1.2 6.4L12 17.1l-5.7 3.1 1.2-6.4-4.7-4.5 6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.4.8-4.7 4.5 1.2 6.4L12 17.1l-5.7 3.1 1.2-6.4-4.7-4.5 6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.4.8-4.7 4.5 1.2 6.4L12 17.1l-5.7 3.1 1.2-6.4-4.7-4.5 6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.4.8-4.7 4.5 1.2 6.4L12 17.1l-5.7 3.1 1.2-6.4-4.7-4.5 6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.4.8-4.7 4.5 1.2 6.4L12 17.1l-5.7 3.1 1.2-6.4-4.7-4.5 6.4-.8z"/></svg></div>
+      <blockquote>«No estaba tan entusiasmada con el ejercicio de fuerza! Y ahora sí!»</blockquote>
+      <p class="resena-quien">Nico</p>
+    </li>
+  </ul>
+  <div class="wrap">
+    <p class="up mas-reviews"><a href="https://www.google.com/maps?cid=18323947142087474090" target="_blank" rel="noopener">Ver todos los reviews en Google</a></p>
+  </div>
+</section>
+
+<!-- ══════════ COACH ══════════
+     Video de Denisse: va acá, arriba del texto, cuando lo mande. No poner uno provisional. -->
+<section class="coach" data-ground="linen">
+  <div class="wrap">
+    <h2 class="h2 up">Conocé a tu coach</h2>
+    <img class="coach-foto up" src="/assets/img/coach.jpg" alt="Denisse, coach de THRIVE, sonriendo con los brazos cruzados" width="760" height="760" loading="lazy">
+    <p class="body up">Soy Denisse Suazo, Active Life Professional, coach de movimiento, educadora en movimiento y fundadora de Healing Through Movement.</p>
+    <p class="body up">El movimiento ha sido parte de mi vida desde pequeña, a través de diferentes deportes y formas de moverme. Llevo cuatro años trabajando con entrenamiento, pero mi relación con el movimiento viene de mucho antes.</p>
+    <p class="body up">Creo que aprender a entender tu cuerpo puede ayudarte a moverte con más confianza y a volver a conectar con todo lo que sos capaz de hacer.</p>
+    <p class="body up">En mis sesiones quiero que te sintás escuchada, vista y segura. Pero también contá con que te vas a sentir retada, siempre con cariño y con una razón.</p>
+    <p class="body up">No quiero que solamente copies ejercicios. Quiero que entendás qué estás haciendo, por qué lo hacés y cómo podés aplicar ese conocimiento en tu vida diaria.</p>
+    <p class="body up">Mi trabajo es acompañarte a confiar más en tu cuerpo para que podás seguir haciendo —o empezar a hacer— las cosas que disfrutás.</p>
+  </div>
+</section>
+
 <!-- ══════════ PLANES ══════════ -->
 <section class="sec-planes" data-ground="sand">
   <!-- Decisión de Ivan, 27 ago 2026: el TEXTO de esta sección se alinea con
@@ -1588,17 +1614,17 @@ c12 -18 25 -25 47 -25 24 0 41 -11 78 -50 34 -37 54 -50 74 -50 22 0 45 -17
       <div class="plan" data-plan="2X">
         <span class="pn">THRIVE · 2X</span>
         <span class="days">Martes + Jueves · 7:30 a.m.</span>
-        <span class="arranca">Arranca el 17 de septiembre</span>
+        <span class="arranca">Arranca el martes 12 de enero</span>
         <span class="price"><b data-aj="precio2X">$220</b><small>/ mes</small></span>
-        <a class="plan-cta" href="#invitacion" data-plan-cta="2X">Quiero probar THRIVE 2X</a>
+        <a class="plan-cta" href="https://wa.me/50488912039?text=Hola%20Denisse%21%20Estoy%20interesada%20en%20probar%20THRIVE%202X%20%28martes%20y%20jueves%29." target="_blank" rel="noopener">Quiero probar THRIVE 2X</a>
       </div>
 
       <div class="plan" data-plan="3X">
         <span class="pn">THRIVE · 3X</span>
         <span class="days">Lunes + Miércoles + Viernes&nbsp;· 7:30 a.m.</span>
-        <span class="arranca">Arranca el 16 de septiembre</span>
+        <span class="arranca">Arranca el lunes 11 de enero</span>
         <span class="price"><b data-aj="precio3X">$300</b><small>/ mes</small></span>
-        <a class="plan-cta" href="#invitacion" data-plan-cta="3X">Quiero probar THRIVE 3X</a>
+        <a class="plan-cta" href="https://wa.me/50488912039?text=Hola%20Denisse%21%20Estoy%20interesada%20en%20probar%20THRIVE%203X%20%28lunes%2C%20mi%C3%A9rcoles%20y%20viernes%29." target="_blank" rel="noopener">Quiero probar THRIVE 3X</a>
       </div>
 
     </div>
@@ -1607,7 +1633,7 @@ c12 -18 25 -25 47 -25 24 0 41 -11 78 -50 34 -37 54 -50 74 -50 22 0 45 -17
   <div class="wrap">
     <div class="terms up">
       <p>Compromiso inicial de 3 meses · <span>pago mensual</span></p>
-      <p>Primer período · <span>hasta el 15 de diciembre</span></p>
+      <p>Ciclo <span>enero a marzo 2027</span></p>
     </div>
 
     <!-- El studio salió de la lista de condiciones el 30 ago 2026, pedido de
@@ -1620,6 +1646,8 @@ c12 -18 25 -25 47 -25 24 0 41 -11 78 -50 34 -37 54 -50 74 -50 22 0 45 -17
       <h3>Un espacio privado para entrenar tranquila.</h3>
       <p class="donde">Ave. Los Próceres · Tegucigalpa</p>
       <p class="detalle">Studio privado · estacionamiento · seguridad</p>
+      <iframe class="studio-mapa" src="https://www.google.com/maps?cid=18323947142087474090&amp;output=embed" title="Mapa del estudio de Healing Through Movement" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <a class="cta secundario" href="https://www.google.com/maps?cid=18323947142087474090" target="_blank" rel="noopener">Abrir en Google Maps</a>
     </div>
 
     <!-- El estado de la inscripción, decidido por la fecha y no por quien
@@ -1635,11 +1663,11 @@ c12 -18 25 -25 47 -25 24 0 41 -11 78 -50 34 -37 54 -50 74 -50 22 0 45 -17
 
          ⚠️ Los tres textos son COPY: se editan acá. La fecha es DATO: vive
          en config.js. No mezclarlos. -->
-    <p class="cierre-fecha up" data-inscripciones>Las inscripciones cierran el <b data-cierre-fecha>8 de septiembre</b>, o antes si se completan los espacios.</p>
+    <p class="cierre-fecha up" data-inscripciones>Inscripciones abiertas hasta el <b>miércoles 6 de enero</b>. Máximo 4 mujeres por grupo.</p>
 
     <!-- ⚠️ El verbo va DENTRO de `data-cierre-faltan`, no afuera. Con el
          verbo afuera, el último día se leía «Quedan hoy para entrar». -->
-    <template data-inscripciones-estado="ultimos"><b data-cierre-faltan>Quedan tres días</b> para entrar a esta edición. Cierra el <b data-cierre-fecha>8 de septiembre</b>, o antes si se completan los espacios.</template>
+    <template data-inscripciones-estado="ultimos">Inscripciones abiertas hasta el <b>miércoles 6 de enero</b>. Máximo 4 mujeres por grupo.</template>
     <template data-inscripciones-estado="cerrada">Las inscripciones de esta edición <b>ya cerraron</b>. Si querés entrar a la siguiente, escribime y te aviso en cuanto abra.</template>
   </div>
 </section>
@@ -1657,12 +1685,10 @@ c12 -18 25 -25 47 -25 24 0 41 -11 78 -50 34 -37 54 -50 74 -50 22 0 45 -17
 <section class="dark" data-ground="ink" id="invitacion">
   <div class="wrap">
     <img class="seal up" src="/assets/img/seal-linen.svg" alt="" width="64" height="64">
-    <p class="body up" style="margin-top:30px;">Esta primera edición de THRIVE la estoy abriendo primero a clientas actuales, antiguas clientas y mujeres referidas por la comunidad HTM.</p>
 
     <h2 class="closing">
-      <span class="mask"><span>Si recibiste esta</span></span>
-      <span class="mask d1"><span>invitación, alguien</span></span>
-      <span class="mask d2"><span>pensó en vos.</span></span>
+      <span class="mask"><span>Probalo antes</span></span>
+      <span class="mask d1"><span>de decidir.</span></span>
     </h2>
 
     <p class="body up" style="margin-top:26px;">Antes de comprometerte, vení a conocer el espacio y entrená conmigo. Veamos juntas si THRIVE hace sentido para vos.</p>
@@ -1675,24 +1701,10 @@ c12 -18 25 -25 47 -25 24 0 41 -11 78 -50 34 -37 54 -50 74 -50 22 0 45 -17
            sabido porque la conversación empezaba por WhatsApp.
            El glifo de WhatsApp se fue con el destino: dejarlo sería
            prometer una app y abrir otra cosa. -->
-      <a class="cta" data-cta-final href="/thrive/form/">
+      <a class="cta" href="https://wa.me/50488912039?text=Hola%20Denisse%21%20Estoy%20interesada%20en%20probar%20THRIVE." target="_blank" rel="noopener">
         Quiero probar THRIVE
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
-      <!-- Sin número: la landing no sabe cuántas preguntas va a ver quien
-     entre —el modo corto tiene diez y el completo diecisiete— y un
-     número equivocado acá es peor que ninguno. -->
-      <span class="cta-fine">Unas preguntas cortas. Cinco minutos.</span>
-
-      <!-- Denisse, 1 sep 2026. El texto es suyo, textual. -->
-      <div class="cta-alterna">
-        <p><b>¿Tenés alguna pregunta antes de llenar el formulario?</b><br>
-           Escribime por WhatsApp y platicamos.</p>
-        <a class="cta secundario" data-wa data-wa-pregunta>
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.74.46 3.44 1.32 4.94L2.1 22l5.36-1.4a9.8 9.8 0 0 0 4.58 1.17h.01c5.43 0 9.84-4.4 9.84-9.84 0-2.63-1.02-5.1-2.88-6.96A9.78 9.78 0 0 0 12.04 2Zm0 17.98h-.01a8.2 8.2 0 0 1-4.16-1.14l-.3-.18-3.1.81.83-3.02-.2-.31a8.13 8.13 0 0 1-1.25-4.3c0-4.51 3.68-8.18 8.2-8.18 2.19 0 4.25.85 5.8 2.4a8.14 8.14 0 0 1 2.4 5.79c0 4.52-3.68 8.19-8.2 8.19Zm4.5-6.13c-.25-.13-1.46-.72-1.69-.8-.22-.09-.39-.13-.55.12s-.63.8-.77.96c-.14.17-.28.19-.53.06-.24-.12-1.04-.38-1.98-1.22-.73-.65-1.23-1.46-1.37-1.7-.14-.25-.02-.38.1-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.09-.17.04-.31-.02-.44-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.31-.22.25-.85.83-.85 2.03s.87 2.35.99 2.51c.12.17 1.71 2.62 4.15 3.67.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.46-.6 1.66-1.17.21-.58.21-1.07.15-1.17-.06-.11-.22-.17-.47-.3Z"/></svg>
-          Escribirme por WhatsApp
-        </a>
-      </div>
     </div>
   </div>
 </section>
@@ -1706,8 +1718,22 @@ c12 -18 25 -25 47 -25 24 0 41 -11 78 -50 34 -37 54 -50 74 -50 22 0 45 -17
   </div>
 </footer>
 
-<script src="/config.js?v=1e54a9f5"></script>
+<script src="/config.js?v=ae85c0da"></script>
 <script src="/assets/js/ajustes.js"></script>
 <script src="/assets/js/thrive.js?v=a0182769"></script>
+<script src="/assets/js/fresco.js?v=0d3d049a"></script>
+<div class="d-barra"><a class="cta" href="https://wa.me/50488912039?text=Hola%20Denisse%21%20Estoy%20interesada%20en%20probar%20THRIVE." target="_blank" rel="noopener">Quiero probar THRIVE</a></div>
+<script>
+/* Botón fijo en celular: aparece al pasar el de arriba y se esconde en precios y cierre */
+(function(){
+  var b=document.querySelector('.d-barra');
+  function ver(){
+    var a=document.querySelector('.d-cta').getBoundingClientRect().bottom<0;
+    var f=['.sec-planes','#invitacion'].some(function(q){var r=document.querySelector(q).getBoundingClientRect(); return r.top<innerHeight*.8 && r.bottom>0;});
+    b.classList.toggle('ver', a && !f);
+  }
+  addEventListener('scroll',ver,{passive:true}); ver();
+})();
+</script>
 </body>
 </html>
