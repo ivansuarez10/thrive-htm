@@ -114,6 +114,6 @@
 
 /* Quien pide menos movimiento ve el primer cuadro, quieto */
 (function () {
-  var v = document.querySelector(".sala-cine video");
-  if (v && matchMedia("(prefers-reduced-motion: reduce)").matches) { v.removeAttribute("autoplay"); v.pause(); v.load(); }
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  [].forEach.call(document.querySelectorAll(".sala-cine video, .clase video"), function (v) { v.removeAttribute("autoplay"); v.pause(); v.load(); });
 })();

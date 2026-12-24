@@ -45,3 +45,17 @@ html.fresco body section h2, html.fresco body section h2.up{animation:none; opac
 .sala-palabras span.ver{opacity:1; translate:0 0;}
 @media (prefers-reduced-motion:reduce){.sala-palabras span{opacity:1; translate:0 0; transition:none;}}
 @media (max-width:759px){.sala-palabras{flex-wrap:nowrap; gap:0 14px; font-size:.68rem; letter-spacing:.16em;}}
+
+/* Cambios de Denisse, 24 dic 2026 */
+.fresco .d-cta{display:flex; justify-content:center; margin-top:32px;}
+.ciclo{max-width:34rem; margin:44px auto 0; text-align:left; padding:28px 18px; border:1px solid var(--line); border-radius:18px;}
+.ciclo h3{font-family:'Outfit',sans-serif; font-weight:500; font-size:clamp(1.5rem,5.4vw,2rem); line-height:1.2; margin:0 0 16px; text-wrap:balance;}
+.ciclo p{margin:0; font-size:1.05rem; line-height:1.6; color:var(--ink-2);}
+.ciclo .ciclo-datos{display:grid; gap:4px; margin-top:22px; color:var(--ink); font-size:1.1rem;}
+.clase{margin:36px auto 0; max-width:420px; aspect-ratio:4/5; border-radius:18px; overflow:hidden; box-shadow:var(--flota-3);}
+.clase video{width:100%; height:100%; object-fit:cover; display:block;}
+.fresco .abre-linea{font-size:clamp(2.15rem,9.2vw,2.9rem); line-height:1.14; max-width:18ch; margin-inline:auto;}
+@media (min-width:760px){.fresco .profiles .profile:last-child:nth-child(odd){grid-column:1/-1; justify-self:center; width:calc(50% - 26px);}}
+/* Cada sección con su propio fondo al final: el cambio de tono no deja texto oscuro sobre oscuro */
+.fresco .sec-planes{background:var(--sand);}
+.fresco #invitacion{background:#1E1D1A;}
