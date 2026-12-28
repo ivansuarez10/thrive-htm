@@ -304,3 +304,5 @@ html.fresco.eje .abre-linea{text-align:left; max-width:640px; margin-inline:auto
 .eje #invitacion .seal{margin-inline:auto; display:block;}
 .eje #invitacion .closing, .eje #invitacion .body{margin-inline:auto;}
 .eje #invitacion .cta-wrap{justify-content:center;}
+/* Coach en celular: la foto bajaba el texto fuera de la pantalla. Va al 52 % del ancho, centrada (Ivan, 28 dic). */
+@media (max-width:759px){.eje .coach-foto{width:52%; margin:6px auto 4px; display:block;}}
