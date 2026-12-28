@@ -117,3 +117,120 @@
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   [].forEach.call(document.querySelectorAll(".sala-cine video, .clase video"), function (v) { v.removeAttribute("autoplay"); v.pause(); v.load(); });
 })();
+
+/* Movimiento de la landing (28 dic 2026). Sin animation-timeline, para que corra en cualquier Safari de iPhone:
+   IntersectionObserver para lo que pasa una vez y un solo rAF para lo que sigue al scroll.
+   Sin JS, sin IO o con Reducir movimiento no se oculta ni se mueve nada. */
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  if (!root.classList.contains("eje")) return;
+  /* iOS solo aplica :active si hay un escucha de toque */
+  document.addEventListener("touchstart", function () {}, { passive: true });
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var $ = function (q) { return [].slice.call(document.querySelectorAll(q)); };
+
+  /* Una vez */
+  $(".semana").forEach(function (s) {
+    [].forEach.call(s.querySelectorAll(".si"), function (d, i) { d.style.setProperty("--i", i); });
+  });
+  $(".arranque-fecha b").forEach(function (b) {
+    var s = document.createElement("span");
+    while (b.firstChild) s.appendChild(b.firstChild);
+    b.appendChild(s);
+  });
+  root.classList.add("mov");
+  function unaVez(sel, clase, margen) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add(clase); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -" + margen + "% 0px", threshold: 0.2 });
+    $(sel).forEach(function (el) { io.observe(el); });
+  }
+  unaVez(".semana", "lleno", 14);
+  unaVez(".arranque-fecha b", "sube", 6);
+  unaVez(".resenas", "lleno", 18);
+
+  /* Ligado al scroll */
+  var pasos = $(".camino li");
+  var banda = document.querySelector(".duda");
+  var sala = document.querySelector(".sala-cine");
+  var coach = document.querySelector(".coach-foto");
+  var sello = document.querySelector("#invitacion .seal");
+  var cuadro = 0;
+  function tramo(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  /* 0 cuando el borde de arriba entra por abajo, 1 tras recorrer `largo` de pantalla */
+  function avance(el, largo) { return tramo((innerHeight - el.getBoundingClientRect().top) / (innerHeight * largo)); }
+  function abrir(el, largo, lado, radio) {
+    if (!el) return;
+    var q = 1 - avance(el, largo);
+    el.style.clipPath = q > 0.001 ? "inset(0 " + (q * lado).toFixed(1) + "px round " + (q * radio).toFixed(1) + "px)" : "";
+  }
+  function pintar() {
+    cuadro = 0;
+    var linea = innerHeight * 0.74;
+    pasos.forEach(function (li) {
+      var r = li.getBoundingClientRect(), d = linea - r.top - 12;
+      li.classList.toggle("on", d > 0);
+      li.style.setProperty("--t", tramo(d / r.height).toFixed(3));
+    });
+    abrir(banda, 0.5, 18, 26);   /* la banda teal se abre hasta los bordes (el texto tiene 22 px de margen) */
+    abrir(sala, 0.62, 22, 24);   /* el video del estudio, igual */
+    if (coach) coach.style.scale = (0.8 + 0.2 * avance(coach, 0.55)).toFixed(3);
+    if (sello) sello.style.rotate = (-60 * (1 - avance(sello, 0.6))).toFixed(1) + "deg";
+  }
+  function pedir() { if (!cuadro) cuadro = requestAnimationFrame(pintar); }
+  document.addEventListener("scroll", pedir, { passive: true, capture: true });
+  addEventListener("resize", pedir);
+  addEventListener("load", pedir);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) { cuadro = 0; pedir(); } });
+  pintar();
+})();
+
+/* Selector de nivel (28 dic 2026): Foundations / Intermediate. Sin este script los dos niveles se leen completos. */
+(function () {
+  "use strict";
+  var tabs = document.querySelector(".niv-tabs");
+  if (!tabs) return;
+  var botones = [].slice.call(tabs.querySelectorAll('[role="tab"]'));
+  var paneles = botones.map(function (b) { return document.getElementById(b.getAttribute("aria-controls")); });
+  if (paneles.some(function (p) { return !p; })) return;
+  document.documentElement.classList.add("niv");
+  tabs.hidden = false;
+  var actual = 0;
+  function elegir(n, porUsuario) {
+    if (n === actual && porUsuario) return;
+    var dir = n > actual ? 1 : -1;
+    actual = n;
+    botones.forEach(function (b, i) {
+      b.setAttribute("aria-selected", i === n ? "true" : "false");
+      b.tabIndex = i === n ? 0 : -1;
+      paneles[i].hidden = i !== n;
+    });
+    tabs.setAttribute("data-sel", n ? "i" : "f");
+    if (!porUsuario) return;
+    var p = paneles[n];
+    p.style.setProperty("--dir", dir);
+    p.classList.remove("entra"); void p.offsetWidth; p.classList.add("entra");
+    /* la semana vuelve a llenarse con los días del nivel elegido */
+    [].forEach.call(p.querySelectorAll(".semana"), function (s) { s.classList.remove("lleno"); void s.offsetWidth; s.classList.add("lleno"); });
+    /* si el selector ya está pegado arriba, el contenido nuevo arranca debajo de él */
+    if (tabs.getBoundingClientRect().top <= 1) {
+      var y = p.getBoundingClientRect().top + scrollY - tabs.offsetHeight;
+      scrollTo({ top: y, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    }
+    dispatchEvent(new Event("resize"));
+  }
+  botones.forEach(function (b, i) {
+    b.addEventListener("click", function () { elegir(i, true); });
+    b.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault();
+      var n = (i + (e.key === "ArrowRight" ? 1 : botones.length - 1)) % botones.length;
+      elegir(n, true); botones[n].focus();
+    });
+  });
+  /* el fondo del selector aparece solo cuando queda pegado arriba */
+  function pegado() { tabs.classList.toggle("pegado", tabs.getBoundingClientRect().top <= 0); }
+  document.addEventListener("scroll", pegado, { passive: true });
+  elegir(0, false); pegado();
+})();

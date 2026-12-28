@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" class="fresco">
+<html lang="es" class="fresco eje">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1415,7 +1415,10 @@ c12 -18 25 -25 47 -25 24 0 41 -11 78 -50 34 -37 54 -50 74 -50 22 0 45 -17
              data-ancho="/assets/video/hero.mp4" data-ancho-poster="/assets/img/hero-poster.jpg"
              width="720" height="1080"><source src="/assets/video/hero-movil.mp4" type="video/mp4"></video><img class="poster" src="/assets/img/hero-movil-poster.jpg" alt="Una mujer subiendo a un cajón con mancuernas en el estudio de HTM" width="720" height="1080">
     </div>
-    <p class="d-datos up">Arranca la semana del <b>11 de enero</b><br>Inscripciones hasta el <b>6 de enero</b><br>Ciclo de <b>3 meses</b></p>
+    <div class="d-datos arranque up">
+      <p class="arranque-fecha">Arranca la semana del <b>11 de enero</b></p>
+      <p class="arranque-mas">Inscripciones hasta el <b>6 de enero</b><br>Ciclo de <b>3 meses</b></p>
+    </div>
   </div>
 </div>
 
@@ -1430,29 +1433,81 @@ c12 -18 25 -25 47 -25 24 0 41 -11 78 -50 34 -37 54 -50 74 -50 22 0 45 -17
   </div>
 </section>
 
-<!-- ══════════ PARA QUIÉN ══════════ -->
-<section data-ground="sand">
+<!-- ══════════ PARA QUIÉN: DOS NIVELES ══════════ -->
+<section class="sec-niveles" data-ground="sand">
   <div class="wrap">
-    <h2 class="h2 up">THRIVE puede ser para vos si…</h2>
+    <h2 class="h2 up" id="niv-titulo">¿Cuál grupo es para vos?</h2>
 
+    <!-- Selector de nivel (Ivan, 28 dic 2026). Nace oculto: sin JS no hay
+         selector y los dos niveles se leen uno debajo del otro, completos. -->
+    <div class="niv-tabs" role="tablist" aria-labelledby="niv-titulo" hidden>
+      <button type="button" role="tab" id="niv-tab-f" aria-controls="niv-f" aria-selected="true"><b>Foundations</b><span>2X · Ma + Ju</span></button>
+      <button type="button" role="tab" id="niv-tab-i" aria-controls="niv-i" aria-selected="false" tabindex="-1"><b>Intermediate</b><span>3X · Lu + Mi + Vi</span></button>
+    </div>
+
+    <div class="niv-panel" id="niv-f" role="tabpanel" aria-labelledby="niv-tab-f">
+    <div class="nivel-cab up">
+      <h3>Foundations</h3>
+      <div class="semana" aria-hidden="true"><span>Lu</span><span class="si">Ma</span><span>Mi</span><span class="si">Ju</span><span>Vi</span></div>
+      <span class="nivel-linea">2X · Martes + Jueves</span>
+      <p>Para aprender a entrenar fuerza desde lo básico. <b>No necesitás experiencia.</b></p>
+    </div>
     <div class="profiles stag">
       <div class="profile">
-        <p><b>Ya hacés algún deporte y sabés que te falta fuerza.</b> Jugás pádel o tenis, nadás, corrés o hacés yoga, y querés sentirte más fuerte en lo que ya disfrutás.</p>
+        <p><b>Nunca has entrenado fuerza,</b> o lo has intentado y no estabas segura de estarlo haciendo bien.</p>
       </div>
       <div class="profile">
-        <p><b>Hace tiempo entrenabas y querés regresar.</b> Querés una rutina con estructura, que te ayude a recuperar fuerza y ganar músculo.</p>
+        <p><b>Ya hacés algún deporte, pero no pesas.</b> Jugás pádel o tenis, nadás, corrés o hacés yoga, y sabés que te falta fuerza.</p>
       </div>
       <div class="profile">
         <p><b>Ya te dijeron que tenés que hacer fuerza.</b> Tu médico o especialista te lo recomendó y todavía no has comenzado.</p>
       </div>
       <div class="profile">
-        <p><b>El gym no es lo tuyo.</b> Preferís un lugar privado y tranquilo, donde alguien esté pendiente de vos.</p>
-      </div>
-      <div class="profile">
-        <p><b>Querés aprender a hacerlo bien.</b> Querés entender lo que hacés, para poder seguir entrenando aunque la vida se ponga ocupada.</p>
+        <p><b>El gym no es lo tuyo.</b> Preferís aprender en un lugar privado y tranquilo, con tu coach pendiente de vos.</p>
       </div>
     </div>
-    <div class="up d-cta"><a class="cta" href="https://wa.me/50488912039?text=Hola%20Denisse!%20Quiero%20agendar%20una%20clase%20de%20prueba%20de%20THRIVE." target="_blank" rel="noopener">Quiero agendar una clase de prueba</a></div>
+
+    <div class="avance up">
+      <h3>Cómo vas a avanzar</h3>
+      <ol class="camino">
+        <li><p><b>Empezamos por la base:</b> respiración, movilidad, core y los movimientos básicos, con poco peso y buena técnica.</p></li>
+        <li><p><b>En tus primeros 3 meses</b> aprendés a hacer bien cada ejercicio y a sentirte más cómoda con las pesas.</p></li>
+        <li><p><b>En cada ciclo seguís progresando,</b> con más peso y ejercicios nuevos, junto a tu grupo.</p></li>
+        <li><p>La idea es que, con el tiempo, también podás entrenar por tu cuenta.</p></li>
+      </ol>
+    </div>
+    </div>
+
+    <div class="niv-panel" id="niv-i" role="tabpanel" aria-labelledby="niv-tab-i">
+    <div class="nivel-cab nivel-dos up">
+      <h3>Intermediate</h3>
+      <div class="semana" aria-hidden="true"><span class="si">Lu</span><span>Ma</span><span class="si">Mi</span><span>Ju</span><span class="si">Vi</span></div>
+      <span class="nivel-linea">3X · Lunes + Miércoles + Viernes</span>
+      <p>Para seguir progresando con la base que ya tenés.</p>
+    </div>
+    <div class="profiles stag">
+      <div class="profile">
+        <p><b>Entrenabas y querés regresar.</b> Ya has entrenado fuerza y conocés los ejercicios básicos, pero lo dejaste y no sabés cómo retomarlo. Una rutina con estructura te ayuda a recuperar fuerza y ganar músculo.</p>
+      </div>
+      <div class="profile">
+        <p><b>Querés sentirte más atlética.</b> Además de fuerza, trabajamos potencia, movilidad y balance, para que te movás mejor en tu deporte y en tu día a día.</p>
+      </div>
+      <div class="profile">
+        <p><b>Te cuesta ser constante.</b> Aquí tenés días fijos, compañeras que te esperan y a tu coach pendiente de vos.</p>
+      </div>
+      <div class="profile">
+        <p><b>Valorás un grupo pequeño.</b> Te gusta entrenar acompañada, pero con correcciones y atención para vos.</p>
+      </div>
+    </div>
+    </div>
+
+  </div>
+  <div class="duda">
+    <div class="wrap up">
+        <h3>¿No sabés en qué nivel estás?</h3>
+        <p>Escribime y lo vemos juntas en tu clase de prueba.</p>
+        <div class="d-cta"><a class="cta" href="https://wa.me/50488912039?text=Hola%20Denisse!%20Quiero%20agendar%20una%20clase%20de%20prueba%20de%20THRIVE." target="_blank" rel="noopener">Quiero agendar una clase de prueba</a></div>
+    </div>
   </div>
 </section>
 
@@ -1560,19 +1615,21 @@ c12 -18 25 -25 47 -25 24 0 41 -11 78 -50 34 -37 54 -50 74 -50 22 0 45 -17
     <div class="plans stag">
 
       <div class="plan" data-plan="2X">
-        <span class="pn">THRIVE · 2X</span>
-        <span class="days">Martes + Jueves · 7:30 a.m.</span>
+        <span class="pn">THRIVE Foundations · 2X</span>
+        <span class="para-nivel">Para aprender desde lo básico</span>
+        <span class="days">Martes + Jueves<span class="sep"> · </span><span class="hora">7:30&nbsp;a.m.</span></span>
         <span class="arranca">Arranca el martes 12 de enero</span>
         <span class="price"><b data-aj="precio2X">$220</b><small>/ mes</small></span>
-        <a class="plan-cta" href="https://wa.me/50488912039?text=Hola%20Denisse%21%20Estoy%20interesada%20en%20probar%20THRIVE%202X%20%28martes%20y%20jueves%29." target="_blank" rel="noopener">Quiero probar THRIVE 2X</a>
+        <a class="plan-cta" href="https://wa.me/50488912039?text=Hola%20Denisse!%20Estoy%20interesada%20en%20probar%20THRIVE%20Foundations%20(martes%20y%20jueves)." target="_blank" rel="noopener">Quiero probar Foundations</a>
       </div>
 
       <div class="plan" data-plan="3X">
-        <span class="pn">THRIVE · 3X</span>
-        <span class="days">Lunes + Miércoles + Viernes&nbsp;· 7:30 a.m.</span>
+        <span class="pn">THRIVE Intermediate · 3X</span>
+        <span class="para-nivel">Para seguir progresando</span>
+        <span class="days">Lunes + Miércoles + Viernes<span class="sep"> · </span><span class="hora">7:30&nbsp;a.m.</span></span>
         <span class="arranca">Arranca el lunes 11 de enero</span>
         <span class="price"><b data-aj="precio3X">$300</b><small>/ mes</small></span>
-        <a class="plan-cta" href="https://wa.me/50488912039?text=Hola%20Denisse%21%20Estoy%20interesada%20en%20probar%20THRIVE%203X%20%28lunes%2C%20mi%C3%A9rcoles%20y%20viernes%29." target="_blank" rel="noopener">Quiero probar THRIVE 3X</a>
+        <a class="plan-cta" href="https://wa.me/50488912039?text=Hola%20Denisse!%20Estoy%20interesada%20en%20probar%20THRIVE%20Intermediate%20(lunes%2C%20mi%C3%A9rcoles%20y%20viernes)." target="_blank" rel="noopener">Quiero probar Intermediate</a>
       </div>
 
     </div>
@@ -1595,7 +1652,31 @@ c12 -18 25 -25 47 -25 24 0 41 -11 78 -50 34 -37 54 -50 74 -50 22 0 45 -17
       <h3>Un espacio privado para entrenar tranquila.</h3>
       <p class="donde">Ave. Los Próceres · Tegucigalpa</p>
       <p class="detalle">Studio privado · estacionamiento · seguridad</p>
-      <iframe class="studio-mapa" src="https://www.google.com/maps?cid=18323947142087474090&amp;output=embed" title="Mapa del estudio de Healing Through Movement" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <!-- Mapa propio (28 dic 2026): calles de OpenStreetMap dibujadas con la paleta de la casa.
+           Se regenera con HTM-THRIVE/05-exploracion/mapa-propio/hacer-mapa.py. El estudio queda al centro exacto. -->
+      <a class="mapa-htm" href="https://www.google.com/maps?cid=18323947142087474090" target="_blank" rel="noopener" aria-label="Healing Through Movement en Ave. Los Próceres, Tegucigalpa. Abrir en Google Maps">
+        <!-- MAPA:INICIO -->
+<svg class="mapa-svg" viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+<rect width="800" height="800" class="m-fondo"/>
+<path class="m-c0" d="M116.4 257.3 118.0 256.1 131.4 252.8 184.1 249.7 227.5 247.1 269.4 244.7 M479.3 713.8 478.8 696.9 477.2 639.8 M447.9 715.0 447.6 693.5 446.6 640.8 M392.8 642.5 394.1 699.0 394.5 717.1 M231.9 666.6 231.5 684.1 232.1 684.9 232.7 685.1 301.5 681.9 302.5 681.4 302.7 680.7 300.9 663.7 M235.8 666.4 235.5 659.3 235.0 647.7 M295.0 645.8 295.6 656.3 295.9 663.9 M300.9 663.7 300.6 656.3 300.1 645.6 M300.9 663.7 295.9 663.9 235.8 666.4 231.9 666.6 228.2 666.8 198.3 668.4 M333.3 644.5 333.8 658.5 333.9 663.3 M334.1 674.1 372.2 673.1 M372.2 673.1 372.3 670.2 M394.5 717.1 390.9 717.2 381.0 718.3 377.6 717.7 373.5 715.7 370.3 711.5 368.3 706.0 357.2 714.3 351.8 715.6 344.0 714.0 336.0 704.9 334.6 694.0 334.1 674.1 M368.3 706.0 372.2 673.1 M431.2 641.3 431.9 659.0 M426.9 715.8 426.3 698.0 426.4 697.3 427.0 696.8 440.4 696.7 441.0 696.4 441.1 695.9 440.6 665.5 440.5 665.2 440.3 664.9 432.5 659.7 431.9 659.0 M394.1 699.0 412.8 698.5 417.1 697.4 420.1 694.6 418.1 641.7 M447.6 693.5 462.5 693.1 466.5 691.3 468.3 685.7 466.5 640.1 M478.8 696.9 500.4 694.2 501.6 693.6 502.0 692.8 501.0 639.0 M510.2 638.7 510.5 653.1 511.4 699.4 511.6 699.8 512.2 700.0 538.7 698.8 M138.9 626.2 156.7 625.6 159.8 625.5 160.3 625.3 160.5 624.7 160.5 623.0 158.5 559.6 158.3 559.3 157.9 559.1 155.5 558.9 133.8 561.0 132.8 560.7 132.2 560.1 131.8 543.6 132.5 542.8 133.7 542.5 155.0 541.7 154.3 524.7 M155.0 541.7 155.5 558.9 M242.8 634.5 242.3 616.5 242.6 616.2 243.1 616.0 282.3 615.2 M229.5 635.0 229.3 630.8 229.4 629.2 M229.4 629.2 229.0 618.6 227.0 538.3 172.7 539.8 174.9 620.3 175.3 629.0 175.3 631.3 M227.0 538.3 226.6 533.2 M172.7 539.8 172.5 534.8 M172.5 534.8 172.1 524.0 M226.6 533.2 226.4 521.7 M326.8 631.5 325.8 615.8 M322.7 568.2 292.5 568.8 290.8 569.4 289.9 570.1 289.5 575.7 M325.8 615.8 336.3 615.4 333.4 567.9 333.1 567.5 332.5 567.3 322.7 568.2 M325.8 615.8 282.4 617.6 M546.7 559.7 533.2 560.0 530.5 560.1 504.5 560.3 504.0 560.4 503.8 560.8 503.9 575.8 504.0 576.1 504.2 576.2 534.0 575.5 M533.2 560.0 534.0 575.5 535.3 601.5 M535.3 601.5 548.6 609.3 M506.6 527.6 529.0 526.5 M513.9 545.3 529.8 544.7 M528.6 518.7 529.0 526.5 529.8 544.7 530.5 560.1 M486.3 510.8 484.8 428.4 M372.2 662.4 372.1 658.7 371.8 643.2 M372.3 670.2 372.2 662.4 M334.0 671.1 334.1 674.1 M333.9 663.3 334.0 671.1 M290.1 585.0 290.4 592.1 M629.4 333.2 630.7 345.6 631.0 346.7 631.7 347.4 633.6 347.3 658.5 346.1 M247.4 156.6 254.0 158.6 260.8 158.2 265.4 159.8 M230.5 143.5 224.9 146.8 222.3 152.8 223.8 159.1 228.7 163.4 235.2 164.0 245.0 161.5 247.4 156.6 241.9 148.3 237.0 144.0 230.5 143.5 M874.3 548.7 825.9 534.6 818.3 532.2 665.9 520.2 M108.7 123.2 97.7 137.7 89.5 149.1 85.2 155.5 83.0 161.3 83.4 164.8 85.8 170.0 92.5 172.8 101.7 176.9 114.8 179.9 129.3 180.8 175.8 179.6 203.5 177.4 M456.0 339.9 456.6 349.6 456.7 351.6 457.4 361.8 458.9 394.6 458.9 397.5 474.2 396.2 522.5 390.8 531.3 390.1 540.0 389.5 M116.4 257.3 115.5 259.5 115.7 276.4 118.2 329.0 118.5 338.8 M522.5 390.8 522.1 407.2 M614.0 621.4 612.2 604.5 611.2 581.3 609.6 578.5 608.6 577.2 605.8 575.8 547.4 577.8 M668.7 587.6 631.7 589.5 630.4 590.1 629.8 591.0 629.9 596.9 M510.5 653.1 538.5 652.8 540.8 652.2 541.7 651.4 541.9 637.6 M693.7 330.8 693.5 342.3 697.8 388.4 699.9 391.3 703.5 392.2 744.0 392.1 M663.5 463.9 669.0 463.6 681.8 463.3 684.3 463.8 685.6 466.1 687.1 491.9 687.7 501.8 M649.0 521.7 651.1 516.6 651.4 511.6 651.8 503.9 M649.0 521.7 626.5 522.2 625.3 524.0 625.1 526.8 627.1 567.8 628.0 570.3 629.8 571.6 644.3 571.2 647.8 570.0 650.9 567.8 649.0 521.7 M131.4 252.8 132.5 287.3 M325.8 615.8 323.8 584.3 322.7 568.2 M471.6 595.8 469.9 577.0 469.8 572.6 471.1 569.8 473.4 566.7 477.7 564.7 494.4 563.3 M482.5 626.1 482.1 613.8 481.7 608.0 481.3 601.5 480.0 597.5 477.0 596.0 471.6 595.8 469.5 595.7 459.8 597.3 457.7 598.2 455.2 600.3 454.4 602.1 455.4 627.0 M338.4 631.1 336.3 615.4 M427.2 600.7 428.3 628.0 M443.5 627.4 443.2 618.7 443.1 601.8 443.1 599.7 442.2 598.7 441.0 598.0 437.4 598.1 428.1 599.3 427.2 600.7 M423.7 628.1 422.8 620.8 422.3 611.1 421.1 608.6 417.0 606.1 413.9 604.3 404.8 600.4 395.6 600.8 394.1 600.9 392.9 600.9 391.9 601.2 392.1 603.8 392.2 606.5 393.2 629.2 M464.1 235.3 463.8 228.6 462.4 209.6 462.1 203.9 462.4 201.2 463.8 200.1 477.6 200.3 M404.7 374.5 413.1 370.3 423.1 365.4 M380.3 342.8 380.5 353.1 380.6 358.4 M380.6 358.4 374.4 361.7 371.5 363.1 365.5 368.9 361.7 374.4 359.4 382.2 359.4 391.8 361.1 399.6 365.6 404.6 371.5 406.1 388.8 404.9 399.5 402.5 406.1 395.6 409.7 386.1 407.6 380.0 404.7 374.5 401.4 371.0 395.7 366.9 393.3 365.1 388.0 361.4 380.6 358.4 M458.9 397.5 458.7 411.7 M148.2 229.9 153.8 230.8 196.8 229.9 201.4 228.1 204.3 225.8 203.5 177.4 205.4 173.3 205.7 170.0 208.2 166.9 211.5 164.2 223.8 159.1 M227.5 247.1 229.6 254.2 231.9 256.0 234.1 257.6 237.0 258.4 255.9 258.9 M404.8 600.4 403.6 588.5 M391.9 601.2 391.1 589.0 M496.7 322.9 496.4 317.7 495.7 308.4 M495.7 308.4 494.8 296.4 494.5 295.4 493.5 294.6 491.1 294.2 475.2 294.4 473.9 294.8 473.3 295.7 473.4 300.4 474.2 307.9 474.7 308.7 475.5 309.0 495.7 308.4 M443.1 599.7 445.8 592.0 445.2 583.1 444.2 573.0 442.5 571.3 439.9 569.9 435.2 569.3 431.0 569.9 427.9 571.3 425.8 573.9 425.5 583.3 427.2 600.7 M487.3 608.7 481.7 608.0 M490.7 612.1 487.3 608.7 M491.3 625.7 490.7 612.1 M333.8 658.5 372.1 658.7 M556.0 637.2 556.2 644.1 557.6 644.0 559.1 644.0 598.3 642.5 601.8 642.3 612.9 641.9 612.7 635.3 M557.6 644.0 557.6 646.7 M559.1 644.0 559.2 646.6 M323.8 584.3 290.1 585.0 M290.4 592.1 281.4 592.4 M289.5 575.7 289.5 580.1 281.0 584.0 M417.0 606.1 392.2 606.5"/>
+<path class="m-c1" d="M-12.6 850.9 83.8 840.6 197.9 809.3 199.5 806.6 200.4 802.7 200.4 788.1 M14.3 659.6 16.7 690.0 17.6 711.7 17.6 725.0 M80.3 640.2 79.2 611.5 77.9 583.2 77.6 574.5 77.2 561.2 75.9 528.0 74.4 490.2 68.7 354.6 M670.4 633.4 671.1 655.1 671.3 666.7 671.9 679.4 672.0 684.3 672.3 691.9 672.7 702.9 672.8 706.2 673.3 718.9 677.5 812.9 678.8 842.6 677.9 857.2 675.7 862.1 670.8 865.8 609.7 901.4 M197.6 717.8 197.6 763.1 -18.8 771.5 M272.1 332.5 271.7 303.6 269.4 244.7 267.4 191.5 265.4 159.8 M352.0 22.7 341.7 23.6 336.4 23.8 332.0 24.0 332.2 27.9 337.7 146.0 M760.0 9.0 650.0 11.8 547.7 13.2 537.9 14.8 530.5 17.6 526.8 19.1 409.0 25.0 M644.2 38.1 649.8 141.6 M-40.2 532.7 75.9 528.0 154.3 524.7 172.1 524.0 226.4 521.7 278.5 519.5 350.1 516.5 427.3 513.3 486.3 510.8 544.7 508.4 651.8 503.9 665.2 503.3 687.7 501.8 815.1 496.5 824.0 495.4 833.0 488.2 836.2 479.7 M178.5 -144.0 181.1 -133.4 185.2 -73.4 188.5 -22.2 M191.0 28.2 183.0 29.0 -25.0 39.6 -28.3 40.5 -35.2 42.2 -41.3 45.4 -52.6 52.6 -63.6 62.6 -76.5 75.8 -108.4 112.6 -121.4 127.8 -149.1 156.9 -165.4 170.3 -166.8 175.6 -165.2 225.0 -160.0 329.5 -161.5 344.2 M50.2 -17.9 188.5 -22.2 315.4 -28.9 M188.5 -22.2 191.0 28.2 M601.6 709.0 609.7 901.4 M535.0 711.6 540.4 851.5 542.3 876.0 549.9 900.6 557.2 921.0 560.7 925.0 566.2 924.6 574.8 921.0 582.2 916.7 609.7 901.4 M785.4 629.6 786.0 645.4 786.4 650.4 786.8 660.7 795.2 696.4 799.1 728.7 803.4 764.8 807.2 796.2 810.3 826.0 M833.7 866.2 829.0 863.2 823.9 860.8 812.5 856.7 804.6 854.3 797.6 849.5 796.6 847.1 796.6 844.2 797.8 841.0 810.3 826.0 M606.9 -39.0 755.6 -67.8 828.4 -79.0 M755.6 -67.8 760.0 9.0 763.5 70.0 M819.3 224.4 822.3 226.0 824.6 228.0 826.5 230.9 826.9 234.3 826.1 291.4 824.6 309.2 M265.4 159.8 272.6 152.2 278.6 150.1 286.6 148.8 337.7 146.0 414.1 142.2 532.1 137.1 649.8 141.6 M549.2 623.7 548.6 609.3 547.4 577.8 546.7 559.7 544.7 508.4 540.0 389.5 538.0 336.7 M670.0 619.4 668.7 587.6 665.9 520.2 665.2 503.3 663.5 463.9 659.6 369.5 658.5 346.1 657.9 332.1 657.2 316.0 M388.3 1188.0 395.7 1190.4 404.6 1191.9 413.0 1191.9 421.4 1189.9 437.0 1173.5 444.3 1168.6 452.3 1165.5 458.3 1164.0 466.4 1163.2 491.2 1158.3 500.3 1155.7 508.7 1152.2 531.8 1141.3 536.7 1137.1 539.9 1132.7 542.0 1127.0 543.7 1120.6 544.9 1111.8 546.7 1106.7 577.7 1062.5 596.9 1042.2 613.6 1030.5 624.8 1017.5 639.0 1000.9 679.1 939.4 687.5 924.5 690.1 919.6 699.1 902.4 704.3 895.3 710.8 891.5 743.6 875.7 752.0 869.7 758.6 861.8 778.2 841.4 789.8 831.5 796.4 828.5 810.3 826.0 M810.3 826.0 911.3 814.2 919.8 816.5 M409.0 25.0 414.1 142.2 416.8 184.6 417.2 236.3 422.0 326.2 M-33.1 772.8 -98.6 775.2 -151.9 777.1 -211.5 779.3 -269.6 781.8 M316.4 -81.6 325.3 -78.2 331.7 -72.8 333.8 -66.6 334.0 -59.7 331.6 -53.3 315.4 -28.9 265.5 24.7 M417.2 236.3 464.1 235.3 535.8 233.7 652.5 227.4 717.2 225.3 770.7 223.6 808.9 222.4 814.5 223.1 819.3 224.4 M394.5 717.1 419.6 716.1 426.9 715.8 447.9 715.0 464.2 714.4 479.3 713.8 535.0 711.6 558.4 710.7 560.4 710.5 590.5 709.4 593.1 709.3 601.6 709.0 672.8 706.2 M649.8 141.6 726.1 136.1 M422.0 326.2 422.2 341.2 423.1 365.4 425.5 426.1 427.3 513.3 M537.3 321.1 536.7 285.2 535.8 233.7 532.1 137.1 526.8 19.1 M657.2 316.0 652.5 227.4 649.8 141.6 M-44.4 438.4 -15.7 436.3 -11.2 438.8 -5.8 443.3 5.0 459.3 M836.2 479.7 836.7 470.7 847.2 367.0 M278.5 519.5 281.0 584.0 281.4 592.4 282.3 615.2 282.4 617.6 283.0 633.1 283.5 646.1 M265.5 24.7 191.0 28.2 M123.3 57.4 204.6 58.0 211.3 57.0 218.7 53.6 257.2 30.9 265.5 24.7 M343.8 344.2 350.1 516.5 M774.9 311.2 770.7 223.6 767.5 167.8 M464.2 714.4 465.8 779.8 473.1 793.5 M-18.8 771.5 -33.1 772.8 M670.0 619.4 670.4 633.4 M719.4 313.5 719.2 304.3 717.2 225.3 M269.4 244.7 417.2 236.3"/>
+<path class="m-c2" d="M819.9 349.3 847.2 367.0 860.0 375.6 904.2 405.1 M-33.4 765.2 -28.2 717.0 M27.0 642.1 3.8 634.6 -29.0 621.3 -33.6 619.6 -39.0 619.2 -45.1 620.5 -47.6 621.6 -49.4 622.7 -70.1 635.5 -87.3 643.0 -92.3 643.9 -105.8 646.1 -120.5 649.2 M-73.1 670.4 -54.4 676.9 -46.7 680.1 -42.1 681.8 -37.3 682.4 -31.2 681.4 -27.1 678.8 -3.6 667.6 5.4 663.8 14.3 659.6 26.8 654.6 M-33.1 772.8 -30.8 850.6 -27.8 884.1 -24.5 916.3 -23.9 925.9 -22.3 941.0 -20.3 957.7 -17.2 982.8 -14.9 996.3 -13.3 1006.3 -11.1 1020.5 -9.7 1029.1 -9.2 1038.3 -10.6 1048.3 -13.1 1059.6 -14.7 1074.1 -14.0 1091.8 -8.6 1110.0 -2.7 1122.5 7.1 1132.3 20.7 1140.5 35.4 1144.0 51.8 1142.3 64.2 1137.1 80.1 1128.2 94.5 1119.6 105.0 1118.6 114.6 1119.4 124.8 1123.6 135.3 1131.9 142.7 1142.3 150.8 1152.2 161.5 1161.3 175.4 1169.7 184.9 1174.7 193.7 1178.7 202.6 1182.6 207.7 1184.9 218.8 1189.0 238.1 1197.0 249.7 1202.6 266.6 1210.4 279.9 1218.5 292.5 1228.8 297.3 1231.9 301.3 1234.4 307.5 1236.9 315.7 1238.2 334.5 1236.6 352.1 1235.7 366.3 1237.6 378.7 1242.3 388.2 1247.0 397.4 1249.5 404.9 1251.4 420.7 1253.3 440.1 1254.5 457.5 1254.2 476.2 1255.5 490.6 1255.0 504.1 1252.7 513.3 1249.1 520.2 1244.6 532.0 1230.4 536.5 1225.3 543.8 1219.8 552.7 1216.1 561.0 1214.1 569.4 1214.3 577.7 1216.4 585.8 1220.1 593.6 1225.7 599.8 1231.9 606.2 1241.6 609.0 1246.8 611.6 1254.6 611.8 1263.9 610.5 1271.6 606.7 1278.9 598.3 1293.6 593.5 1303.4 590.4 1312.9 589.1 1319.2 589.0 1326.8 590.7 1332.0 594.7 1341.0 606.7 1366.0 M-29.0 621.3 -33.1 589.8 -39.1 562.1 -40.2 532.7 M-28.2 717.0 -24.6 703.5 -19.3 690.7 -12.2 678.6 -3.6 667.6 M-43.7 717.4 -33.4 765.2 M257.5 348.0 262.4 346.8 264.9 346.0 266.9 345.2 268.3 344.3 269.7 343.2 270.5 342.2 271.2 340.9 271.8 339.4 272.1 337.6 272.2 335.9 272.2 334.6 272.2 333.4 272.1 332.5 M519.2 337.5 524.1 336.3 527.4 335.4 530.1 334.3 532.8 332.9 534.0 331.8 535.0 330.8 536.1 329.0 536.9 327.2 537.3 325.2 537.4 323.5 537.3 321.1 M49.1 355.4 51.1 354.9 52.8 353.8 54.1 352.2 54.9 350.3 55.1 348.3 54.7 346.3 53.7 344.4 52.1 343.0 50.2 342.0 48.1 341.7 M-28.2 717.0 -27.1 678.8 -29.0 621.3 M-33.4 765.2 -33.1 772.8 M819.9 349.3 817.8 343.7 817.5 339.7 817.8 336.6 819.1 333.0 821.7 329.8 826.1 325.6 M819.7 309.5 813.9 314.7 800.1 315.3 795.5 316.4 792.1 318.0 789.4 320.5 788.0 322.7 786.9 324.9 786.4 327.3 M786.4 327.3 787.5 331.1 791.5 335.5 797.6 338.9 819.9 349.3"/>
+<path class="m-c3" d="M1119.9 607.2 1071.2 608.5 1012.3 610.1 913.4 612.8 865.0 614.1 846.9 614.6 772.9 616.6 743.7 617.4 670.0 619.4 M-64.0 658.5 -17.6 656.1 M-18.2 643.7 -64.6 646.3 M-17.6 656.1 26.8 654.6 79.2 652.9 227.5 648.0 235.0 647.7 283.5 646.1 295.0 645.8 300.1 645.6 333.3 644.5 371.8 643.2 392.8 642.5 418.1 641.7 431.2 641.3 446.6 640.8 466.5 640.1 477.2 639.8 501.0 639.0 510.2 638.7 541.9 637.6 556.0 637.2 585.9 636.2 609.7 635.4 612.7 635.3 641.7 634.3 670.4 633.4 686.8 632.9 700.9 632.4 734.8 631.3 758.7 630.5 785.4 629.6 833.4 628.0 913.1 625.4 1116.0 618.7 1139.0 618.0 M670.0 619.4 631.5 620.8 614.0 621.4 549.2 623.7 491.3 625.7 482.5 626.1 455.4 627.0 443.5 627.4 428.3 628.0 423.7 628.1 393.2 629.2 338.4 631.1 326.8 631.5 283.0 633.1 242.8 634.5 229.5 635.0 175.4 636.9 157.3 637.5 108.0 639.3 80.3 640.2 27.0 642.1 -18.2 643.7 M919.0 305.2 824.6 309.2 819.7 309.5 809.9 309.9 774.9 311.2 719.4 313.5 698.5 314.4 657.2 316.0 537.3 321.1 496.7 322.9 438.7 325.4 422.0 326.2 272.1 332.5 118.5 338.8 48.1 341.7 -9.4 344.8 -43.9 346.6 -58.2 347.4 -94.4 349.3 -100.2 349.7 -123.7 351.1 -132.2 351.4 -140.6 350.1 -155.2 345.8 -161.5 344.2 -166.6 344.3 -171.5 344.7 M-141.3 366.0 -100.0 363.5 -89.6 363.3 -68.7 362.5 -58.0 362.2 -42.6 361.4 49.1 355.4 68.7 354.6 257.5 348.0 343.8 344.2 380.3 342.8 422.2 341.2 456.0 339.9 519.2 337.5 538.0 336.7 629.4 333.2 657.9 332.1 693.7 330.8 786.4 327.3 826.1 325.6 888.0 323.2 921.1 321.9"/>
+<text class="m-nombre" transform="translate(163.1 351.3) rotate(-2.0)" text-anchor="middle" dy="-7">Avenida Los Próceres</text>
+<text class="m-nombre" transform="translate(343.3 240.5) rotate(-3.2)" text-anchor="middle" dy="-7">Calle Benito Juárez</text>
+<text class="m-nombre m-ancho" transform="translate(71.5 422.4) rotate(87.6)" text-anchor="middle" dy="-7">Calle San Felipe</text>
+<text class="m-nombre m-ancho" transform="translate(598.2 506.1) rotate(-2.4)" text-anchor="middle" dy="-7">Calle Bustamante y Rivero</text>
+<text class="m-nombre m-ancho" transform="translate(661.6 416.7) rotate(87.6)" text-anchor="middle" dy="-7">Avenida José Martí</text>
+<text class="m-zona" x="562.0" y="273.7" text-anchor="middle">Colonia Lara</text>
+<text class="m-zona" x="128.0" y="603.9" text-anchor="middle">Banco Atlántida</text>
+<text class="m-zona" x="365.1" y="591.7" text-anchor="middle">Agalta</text>
+<text class="m-zona" x="192.4" y="432.3" dy=".35em" text-anchor="middle">Embajada Americana</text>
+</svg>
+<!-- MAPA:FIN -->
+        <span class="mapa-pin" aria-hidden="true"><i></i><img src="/assets/img/seal.svg" alt="" width="40" height="40"></span>
+        <span class="mapa-rotulo" aria-hidden="true">Healing Through Movement</span>
+        <span class="mapa-credito" aria-hidden="true">© OpenStreetMap</span>
+      </a>
       <a class="cta secundario" href="https://www.google.com/maps?cid=18323947142087474090" target="_blank" rel="noopener">Abrir en Google Maps</a>
     </div>
 
@@ -1676,7 +1757,7 @@ c12 -18 25 -25 47 -25 24 0 41 -11 78 -50 34 -37 54 -50 74 -50 22 0 45 -17
   var b=document.querySelector('.d-barra');
   function ver(){
     var a=document.querySelector('.d-datos').getBoundingClientRect().bottom<0;
-    var f=['.sec-planes','#invitacion'].some(function(q){var r=document.querySelector(q).getBoundingClientRect(); return r.top<innerHeight*.8 && r.bottom>0;});
+    var f=['.duda','.sec-planes','#invitacion'].some(function(q){var r=document.querySelector(q).getBoundingClientRect(); return r.top<innerHeight*.8 && r.bottom>0;});
     b.classList.toggle('ver', a && !f);
   }
   addEventListener('scroll',ver,{passive:true}); ver();
