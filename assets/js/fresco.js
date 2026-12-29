@@ -234,3 +234,36 @@
   document.addEventListener("scroll", pegado, { passive: true });
   elegir(0, false); pegado();
 })();
+
+/* Clase de prueba: cada fecha se quita sola cuando su hora ya pasó (Denisse, 28 dic 2026).
+   data-hasta trae el inicio con su desfase de Honduras, así que no depende del reloj local. */
+(function () {
+  var lista = document.querySelector(".prueba-fechas");
+  if (!lista) return;
+  function barrer() {
+    var ahora = Date.now(), quedan = 0;
+    [].forEach.call(lista.children, function (li) {
+      var t = Date.parse(li.getAttribute("data-hasta"));
+      var paso = !isNaN(t) && t <= ahora;
+      li.hidden = paso;
+      if (!paso) quedan++;
+    });
+    lista.hidden = quedan === 0;
+    var primero = lista.querySelector("li:not([hidden])");
+    [].forEach.call(lista.children, function (li) { li.style.borderTop = li === primero ? "" : "0"; });
+  }
+  barrer();
+  setInterval(barrer, 60000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) barrer(); });
+})();
+
+/* El botón fijo del celular baja a las tarjetas de precio (Denisse, 28 dic 2026). Sin JS el ancla salta igual. */
+(function () {
+  var a = document.querySelector('.d-barra a[href="#grupos"]'), d = document.getElementById("grupos");
+  if (!a || !d) return;
+  a.addEventListener("click", function (e) {
+    e.preventDefault();
+    var suave = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    d.scrollIntoView({ behavior: suave ? "smooth" : "auto", block: "start" });
+  });
+})();

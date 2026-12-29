@@ -306,3 +306,53 @@ html.fresco.eje .abre-linea{text-align:left; max-width:640px; margin-inline:auto
 .eje #invitacion .cta-wrap{justify-content:center;}
 /* Coach en celular: la foto bajaba el texto fuera de la pantalla. Va al 52 % del ancho, centrada (Ivan, 28 dic). */
 @media (max-width:759px){.eje .coach-foto{width:52%; margin:6px auto 4px; display:block;}}
+/* Denisse (28 dic): «La idea es que…» no es un paso, es el cierre: va sin número y a lo ancho. */
+.sec-niveles .camino li.sin-num{counter-increment:none; padding-left:0; grid-column:1/-1; text-align:center;}
+.sec-niveles .camino li.sin-num::before{display:none;}
+.sec-niveles .camino li.sin-num p{max-width:44ch; margin-inline:auto;}
+
+/* ══ Denisse, 28 dic (2.ª tanda): la frase «Para eso entrenamos» y la clase de prueba ══ */
+.para-eso{margin:38px auto 0; max-width:30ch; text-align:center; font:400 clamp(1.4rem,5.8vw,1.9rem)/1.35 'Outfit',sans-serif; color:var(--ink); text-wrap:balance;}
+.para-eso strong{display:block; margin-top:.5em; font-weight:600; color:var(--teal-deep);}
+.eje .para-eso + .d-cta{display:flex; justify-content:center;}
+.prueba{margin:56px 0 0; padding:36px 0 0; border-top:1px solid var(--line); text-align:center;}
+.prueba h3{font-family:'Outfit',sans-serif; font-weight:500; font-size:clamp(1.5rem,5.4vw,2rem); line-height:1.2; margin:0 0 14px; text-wrap:balance;}
+.prueba p{margin:0 auto; max-width:36ch; font-size:1.05rem; line-height:1.6; color:var(--ink-2); text-wrap:pretty;}
+.prueba .prueba-datos{margin-top:14px; color:var(--ink); font-weight:600;}
+.prueba-fechas{list-style:none; margin:26px auto 30px; padding:0; max-width:26rem; text-align:left;}
+.prueba-fechas li{display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:14px 2px; border-bottom:1px solid var(--line); font-size:1.05rem;}
+.prueba-fechas li:first-child{border-top:1px solid var(--line);}
+.prueba-fechas b{font-weight:600; color:var(--ink);}
+.prueba-fechas span{color:var(--teal-deep); font-weight:600; white-space:nowrap;}
+.prueba-fechas li[hidden]{display:none;}
+.prueba .cta{margin-inline:auto;}
+.prueba-fechas{border-top:1px solid var(--line);} .prueba-fechas li:first-child{border-top:0;}
+
+/* ══ Denisse, 28 dic (2.ª tanda), acomodado a su foto ══ */
+.para-eso{color:var(--teal-deep);} .para-eso strong{color:inherit; font-weight:700;}
+#grupos{scroll-margin-top:28px;}
+.prueba-tarjeta{max-width:27rem; margin:28px auto 0; padding:26px 22px 24px; background:var(--white); border-radius:24px; box-shadow:var(--flota-2,0 10px 30px rgba(30,29,26,.07));}
+.prueba .prueba-datos{margin:0 0 18px; color:var(--teal-deep); font-weight:600;}
+.prueba-fechas{margin:0 0 24px; max-width:none;}
+.prueba-fechas[hidden] + .cta{margin-top:0;}
+.prueba-tarjeta .cta{width:100%; justify-content:center; margin:0;}
+.faq{margin:56px 0 0; padding:40px 0 0; border-top:1px solid var(--line);}
+.faq h3{font-family:'Outfit',sans-serif; font-weight:500; font-size:clamp(1.5rem,5.4vw,2rem); line-height:1.2; margin:0 0 24px; text-wrap:balance;}
+.faq-lista{max-width:34rem; margin:0 auto; border-top:1px solid var(--line); text-align:left;}
+.faq details{border-bottom:1px solid var(--line);}
+.faq summary{list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:18px; min-height:60px; padding:14px 2px; font:600 1.06rem/1.35 'Hanken Grotesk',sans-serif; color:var(--ink); -webkit-tap-highlight-color:transparent;}
+.faq summary::-webkit-details-marker{display:none;}
+.faq summary::after{content:''; flex:none; width:16px; height:16px; background:linear-gradient(var(--teal-deep),var(--teal-deep)) center/100% 2px no-repeat, linear-gradient(var(--teal-deep),var(--teal-deep)) center/2px 100% no-repeat; transition:transform 300ms var(--ease,ease), background-size 300ms var(--ease,ease);}
+.faq details[open] summary::after{background-size:100% 2px, 2px 0; transform:rotate(180deg);}
+.faq summary:focus-visible{outline:2px solid var(--teal-deep); outline-offset:4px; border-radius:6px;}
+.faq details p{margin:0; padding:0 34px 20px 2px; font-size:1.02rem; line-height:1.6; color:var(--ink-2); text-wrap:pretty;}
+@media (prefers-reduced-motion:no-preference){.faq details[open] p{animation:faq-abre 320ms var(--ease,ease) both;}}
+@keyframes faq-abre{from{opacity:0; transform:translateY(-6px);} to{opacity:1; transform:none;}}
+.prueba-fechas b{font-weight:500;}
+.para-eso strong{display:inline; margin:0;}
+/* Arreglos del QA (28 dic) */
+.prueba-tarjeta .cta{padding-inline:12px; text-wrap:balance;}
+.prueba .prueba-datos{max-width:none;}
+.para-eso strong{white-space:nowrap;}
+@media (max-width:389px){.prueba-tarjeta{padding-inline:16px;} .prueba-fechas li{font-size:1rem; gap:10px;}}
+@media (prefers-reduced-motion:reduce){.faq summary::after{transition:none;}}
