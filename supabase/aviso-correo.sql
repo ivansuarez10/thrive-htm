@@ -87,6 +87,67 @@ create policy "denisse ve los avisos"
 -- Sin insert para nadie: los escribe el disparador, que corre como dueño.
 
 
+-- ══════════ 3b · LAS RESPUESTAS, DENTRO DEL CORREO ══════════
+-- 29 dic 2026, pedido de Denisse (y sí de Ivan): el correo lleva TODAS las
+-- respuestas, no sólo el aviso. ⚠️ Esto deshace a propósito el «por correo
+-- no viajan» del 3 sep: desde hoy el aviso lleva datos de salud, y por eso
+-- (a) va a UNA sola dirección y (b) la copia oculta se quitó del código,
+-- no sólo de la base — para que nadie la vuelva a encender sin saber qué
+-- viaja adentro.
+-- Va aparte de avisar_inscripcion() para poder probarla sin insertar a nadie:
+--   select public.aviso_respuestas_html('{"edad":"30 a 39","dolor":"No."}'::jsonb);
+-- El orden y los rótulos siguen al formulario. Si se agrega una pregunta
+-- allá y no acá, igual sale: lo no listado se imprime al final con su clave.
+create or replace function public.aviso_respuestas_html(r jsonb)
+returns text language plpgsql immutable set search_path = public, pg_temp as $$
+declare
+  claves text[] := array['edad','conocemos','referida','sobre_vos','historia','fuerza_exp','porque_ahora','meta',
+                         'dolor','condicion','restriccion','sintomas','grupo','compromiso','imagen','algo_mas'];
+  rotulos text[] := array['Rango de edad','Cómo se conocen','Quién le compartió la invitación','Sobre ella y su semana',
+                          'Su historia con el ejercicio','Experiencia con fuerza o pesas','Por qué ahora','Qué quiere lograr',
+                          'Dolor, lesión o limitación física','Condición médica o antecedente','Restricción médica para hacer ejercicio',
+                          'Síntomas durante el esfuerzo','Grupo que le interesa','¿Puede sostener el horario?','Fotos y videos','Algo más'];
+  salta text[] := array['nombre','telefono'];
+  i int; k text; v text; d text; rojo boolean; h text := '';
+  f text := '''Helvetica Neue'',Helvetica,Arial,sans-serif';
+begin
+  if r is null then return ''; end if;
+  -- lo no listado, al final
+  for k in select e.key from jsonb_each(r) e where e.key not like '%\_detalle' escape '\'
+           and not (e.key = any(claves)) and not (e.key = any(salta)) order by 1 loop
+    claves := claves || k; rotulos := rotulos || k;
+  end loop;
+  for i in 1 .. array_length(claves, 1) loop
+    k := claves[i];
+    v := nullif(btrim(coalesce(r->>k, '')), '');
+    d := nullif(btrim(coalesce(r->>(k || '_detalle'), '')), '');
+    if v is null and d is null then continue; end if;
+    rojo := k in ('restriccion','sintomas') and v = 'Sí.';
+    h := h ||
+      '<tr><td class="regla" style="border-top:1px solid #E7E4DF;padding:14px 0 14px">' ||
+      '<div class="' || case when rojo then 'aviso-t' else 'tinta3' end || '" style="font-family:' || f ||
+        ';font-size:12px;line-height:1.4;color:' || case when rojo then '#8A3A22;font-weight:600' else '#6E6961' end ||
+        ';padding-bottom:4px">' || public.aviso_esc(rotulos[i]) || '</div>' ||
+      '<div class="tinta" style="font-family:' || f || ';font-size:15px;line-height:1.55;color:#1E1D1A">' ||
+        coalesce(public.aviso_esc(v), '') ||
+        case when d is not null then
+          case when v is not null then '<br>' else '' end ||
+          '<span class="tinta2" style="color:#56524A">«' || public.aviso_esc(d) || '»</span>'
+        else '' end ||
+      '</div></td></tr>';
+  end loop;
+  return h;
+end $$;
+
+-- Lo que escribe una persona entra al HTML escapado, siempre.
+create or replace function public.aviso_esc(t text)
+returns text language sql immutable as $$
+  select replace(replace(replace(replace(t, '&', '&amp;'), '<', '&lt;'), '>', '&gt;'), E'\n', '<br>')
+$$;
+revoke all on function public.aviso_respuestas_html(jsonb) from anon, authenticated;
+revoke all on function public.aviso_esc(text) from anon, authenticated;
+
+
 -- ══════════ 4 · EL AVISO ══════════
 create or replace function public.avisar_inscripcion()
 returns trigger language plpgsql
@@ -94,7 +155,6 @@ security definer set search_path = public, extensions, pg_temp as $$
 declare
   v_clave   text;
   v_destino text;
-  v_copia   text;
   v_persona record;
   v_prog    record;
   v_grupo   text;
@@ -104,7 +164,7 @@ declare
   v_pid     bigint;
   v_base    text := 'https://healingthroughmovement.studio';
 begin
-  select correo_aviso, correo_copia into v_destino, v_copia from public.ajustes where id = 1;
+  select correo_aviso into v_destino from public.ajustes where id = 1;
   v_clave := public.clave_resend();
 
   if v_destino is null or btrim(v_destino) = '' or v_clave is null then
@@ -124,11 +184,11 @@ begin
   -- «restricción o síntomas» le atribuye a alguien algo que negó.
   if new.respuestas->>'restriccion' = 'Sí.' then
     v_alerta := v_alerta || '<li>Restricción médica para hacer ejercicio' ||
-      coalesce(': «' || nullif(btrim(new.respuestas->>'restriccion_detalle'), '') || '»', '') || '</li>';
+      coalesce(': «' || public.aviso_esc(nullif(btrim(new.respuestas->>'restriccion_detalle'), '')) || '»', '') || '</li>';
   end if;
   if new.respuestas->>'sintomas' = 'Sí.' then
     v_alerta := v_alerta || '<li>Síntomas durante el esfuerzo' ||
-      coalesce(': «' || nullif(btrim(new.respuestas->>'sintomas_detalle'), '') || '»', '') || '</li>';
+      coalesce(': «' || public.aviso_esc(nullif(btrim(new.respuestas->>'sintomas_detalle'), '')) || '»', '') || '</li>';
   end if;
 
   v_asunto := 'Nueva solicitud ' || coalesce(v_prog.nombre, new.programa_id) ||
@@ -193,10 +253,10 @@ begin
     -- quién
     '<tr><td class="pad" align="center" style="padding:26px 40px 0">' ||
       '<div class="nom tinta" style="font-family:''Avenir Next'',''Segoe UI'',Helvetica,Arial,sans-serif;font-size:38px;line-height:1.1;letter-spacing:-1px;font-weight:600;color:#1E1D1A">' ||
-      coalesce(v_persona.nombre, 'Sin nombre') || '</div>' ||
+      public.aviso_esc(coalesce(v_persona.nombre, 'Sin nombre')) || '</div>' ||
       '<div class="tinta2" style="font-family:''Helvetica Neue'',Helvetica,Arial,sans-serif;font-size:15px;line-height:1.5;color:#56524A;padding-top:10px">' ||
       coalesce(v_prog.nombre, new.programa_id) || ' &nbsp;&#183;&nbsp; ' || v_grupo ||
-      coalesce(' &nbsp;&#183;&nbsp; la invitó ' || nullif(btrim(new.referida_por), ''), '') ||
+      coalesce(' &nbsp;&#183;&nbsp; la invitó ' || public.aviso_esc(nullif(btrim(new.referida_por), '')), '') ||
       '</div></td></tr>' ||
 
     -- la alerta: regla al costado, no caja de color. Pesa por posición
@@ -236,9 +296,12 @@ begin
     '" style="display:inline-block;padding:15px 30px;font-family:''Avenir Next'',''Segoe UI'',Helvetica,Arial,sans-serif;font-size:15px;font-weight:600;color:#FFFFFF;text-decoration:none">Ver su ficha</a>' ||
     '</td></tr></table></td></tr>' ||
 
-    '<tr><td class="pad" style="padding:16px 40px 0">' ||
-    '<div class="tinta3" style="font-family:''Helvetica Neue'',Helvetica,Arial,sans-serif;font-size:13px;line-height:1.55;color:#6E6961">' ||
-    'Sus respuestas están en el panel. Por correo no viajan.</div></td></tr>' ||
+    -- todas sus respuestas (29 dic 2026). Lo rojo ya va arriba, en la alerta.
+    '<tr><td class="pad" style="padding:40px 40px 0">' ||
+    '<div class="tinta" style="font-family:''Avenir Next'',''Segoe UI'',Helvetica,Arial,sans-serif;font-size:13px;font-weight:600;letter-spacing:.4px;color:#1E1D1A;padding-bottom:12px">Sus respuestas</div>' ||
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">' ||
+    public.aviso_respuestas_html(new.respuestas) ||
+    '</table></td></tr>' ||
 
     -- el pie: el lema de la casa, en el mismo serif
     '<tr><td class="pad" style="padding:44px 40px 0">' ||
@@ -262,8 +325,7 @@ begin
                  'to', jsonb_build_array(v_destino),
                  'subject', v_asunto,
                  'html', v_html)
-               || case when nullif(btrim(coalesce(v_copia,'')), '') is null then '{}'::jsonb
-                       else jsonb_build_object('bcc', jsonb_build_array(btrim(v_copia))) end
+               -- Sin bcc desde el 29 dic 2026: el correo lleva datos de salud y va a UNA dirección.
   ) into v_pid;
 
   insert into public.avisos (inscripcion_id, destino, estado, peticion_id)
